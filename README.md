@@ -1,1 +1,0 @@
-# uptrend-ecomm-c
