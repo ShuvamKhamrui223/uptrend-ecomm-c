@@ -1,50 +1,38 @@
-'use client';
-
+import { getProducts } from '@/db/queries';
 import Link from 'next/link';
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { STORE_CATEGORY_LINKS } from '@/data/products';
 
-export function CategoryShowcase() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const active = STORE_CATEGORY_LINKS[activeIndex];
+export async function CategoryCards() {
+  const groups = new Map<string, { label: string; image: string; count: number }>();
+
+  for (const p of await getProducts()) {
+    const group = groups.get(p.category);
+    if (group) group.count++;
+    else groups.set(p.category, { label: p.categoryLabel, image: p.image, count: 1 });
+  }
+  if (!groups.size) return null;
 
   return (
-    <section className="max-w-[1280px] mx-auto px-4 md:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div className="lg:col-span-6 flex flex-col">
-        <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-light-primary leading-tight mb-6">
-          Store
-          <br />
-          Categories
-        </h2>
-
-        <div className="border-t border-light-outline-variant">
-          {STORE_CATEGORY_LINKS.map((item, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <Link
-                key={item.label}
-                href={`/catalog?category=${encodeURIComponent(item.category)}`}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onFocus={() => setActiveIndex(idx)}
-                className="flex items-center justify-between gap-4 py-5 border-b border-light-outline-variant group transition-colors"
-              >
-                <span
-                  className={`text-base transition-colors ${
-                    isActive
-                      ? 'font-semibold text-light-primary'
-                      : 'text-light-on-surface-variant group-hover:text-light-primary'
-                  }`}
-                >
-                  {item.label}
-                </span>
-                <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:translate-x-1">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+    <section className="max-w-[1280px] mx-auto px-4 md:px-8 py-8">
+      <h2 className="text-2xl font-bold pb-4">Shop by category</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {[...groups].map(([category, { label, image, count }]) => (
+          <Link
+            key={category}
+            href={`/catalog?category=${encodeURIComponent(category)}`}
+            className="group relative block aspect-square overflow-hidden rounded-2xl bg-light-surface-container"
+          >
+            <img
+              src={image.startsWith('https://ik.imagekit.io/') ? `${image}${image.includes('?') ? '&' : '?'}tr=w-500,q-75` : image}
+              alt=""
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform group-hover:scale-105"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-10 text-white">
+              <p className="font-bold">{label}</p>
+              <p className="text-xs">{count} {count === 1 ? 'item' : 'items'}</p>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Trash2, X, QrCode, ArrowRight } from 'lucide-react';
 import { useReservation } from '@/context/ReservationContext';
 import { STORE_INFO } from '@/data/products';
+import { formatToINR } from '@/lib/utils';
 
 export function BagDrawer() {
   const {
@@ -81,7 +82,7 @@ export function BagDrawer() {
                       {item.name}
                     </p>
                     <p className="font-mono text-xs text-light-on-surface-variant tabular-nums">
-                      Size {item.size} · Qty {item.qty} · ${item.price * item.qty}
+                      Size {item.size} · Qty {item.qty} · {formatToINR(item.price * item.qty)}
                     </p>
                   </div>
                 </div>
@@ -119,7 +120,7 @@ export function BagDrawer() {
           <div className="flex items-center justify-between">
             <span className="text-sm text-light-on-surface-variant">Pay in Store</span>
             <span className="font-mono text-lg font-semibold text-light-on-surface tabular-nums">
-              ${totalPrice}
+              {formatToINR(totalPrice)}
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2">

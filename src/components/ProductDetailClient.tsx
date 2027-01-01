@@ -34,7 +34,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           </Link>
           <span className="text-light-outline-variant">/</span>
           <span className="font-mono uppercase tracking-wider text-light-on-surface-variant">
-            {product.categoryLabel}
+          <Link href={`/catalog?category=${encodeURIComponent(product.category)}`} className="uppercase hover:underline">
+  {product.categoryLabel}
+</Link>
           </span>
         </div>
 
@@ -47,7 +49,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       {/* Main Split Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
         {/* Gallery */}
-        <div className=" flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           <div className="aspect-[5/4] rounded-2xl overflow-hidden bg-light-surface-container border border-light-outline-variant">
             <img
               src={activeImage}
