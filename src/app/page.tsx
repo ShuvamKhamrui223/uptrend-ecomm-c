@@ -1,16 +1,13 @@
-import { getProducts } from '@/lib/db';
-import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Plus, Sparkles } from 'lucide-react';
-import { FeaturedProducts } from '@/components/FeaturedProducts';
-import { CategoryShowcase } from '@/components/CategoryShowcase';
-import { IMG } from '@/data/products';
 import Hero from '@/components/hero';
 import AnnouncementBar from '@/components/ticker-strip';
+import { NewArrivalList } from '@/components/new-arrival-list';
+import { CategoryCards } from '@/components/CategoryShowcase';
+import { Suspense } from 'react';
+import Preloader from '@/components/preloader';
 
-export const dynamic = 'force-dynamic';
 
-export default async function HomePage() {
-  const featuredProducts = (await getProducts()).filter((p) => p.featured);
+export default function HomePage() {
+
 
   return (
     <div>
@@ -21,10 +18,15 @@ export default async function HomePage() {
       <AnnouncementBar />
 
       {/* Featured Products */}
-      <FeaturedProducts products={featuredProducts} />
+      <Suspense fallback={<Preloader />}>
+
+        <NewArrivalList />
+      </Suspense>
 
       {/* Store Categories */}
-      <CategoryShowcase />
+      <Suspense fallback={<Preloader />}>
+        <CategoryCards />
+      </Suspense>
 
 
     </div>

@@ -272,11 +272,3 @@ export const STORE_CATEGORY_LINKS = [
     image: IMG.meshJersey,
   },
 ] as const;
-
-export function getProductBySlug(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
-}
-
-export function getFeaturedProducts(): Product[] {
-  return PRODUCTS.filter((p) => p.featured).slice(0, 3);
-}
